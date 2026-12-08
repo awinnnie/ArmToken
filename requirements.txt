@@ -1,0 +1,14 @@
+torch
+transformers
+tokenizers
+sentencepiece
+datasets
+peft
+trl
+accelerate
+lm_eval[hf]
+sacrebleu
+pyyaml
+python-dotenv
+pandas
+matplotlib
