@@ -15,7 +15,7 @@
 set -euo pipefail
 MODEL=${1:?model id or path}
 NAME=${2:?run name, e.g. base}
-TASKS="belebele_hye_Armn,include_base_44_armenian,multiblimp_hye,flores_bpb_hye,flores_chrf_en_hy"
+TASKS="belebele_hye_Armn,include_base_44_armenian,multiblimp_hye,flores_bpb_hye,flores_chrf_en_hy,western_bpb_hyw"
 if [[ "${3:-}" == "--english" ]]; then TASKS="$TASKS,belebele_eng_Latn,flores_bpb_eng"; fi
 DEVICE=$(python -c "import torch; print('cuda:0' if torch.cuda.is_available() else 'cpu')")
 

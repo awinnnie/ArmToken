@@ -1,0 +1,7 @@
+# Same as flores_bpb_hye, on Western Armenian: UD_Western_Armenian-ArmTDP test split
+# (677 sentences, classical orthography, CC BY-SA 4.0). Download: scripts/download_data.py
+include: flores_bpb_hye.yaml
+task: western_bpb_hyw
+dataset_kwargs:
+  data_files:
+    test: data/western/hyw.test.txt

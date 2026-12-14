@@ -40,6 +40,7 @@ TASKS = {
     "flores_chrf_en_hy": (["flores_chrf_en_hy"], "chrf", True),
     "belebele_eng_Latn": (["belebele_eng_Latn"], "acc", True),
     "flores_bpb_eng": (["flores_bpb_eng"], "bits_per_byte", False),
+    "western_bpb_hyw": (["western_bpb_hyw"], "bits_per_byte", False),
 }
 CHRF_METRIC = CHRF()
 
