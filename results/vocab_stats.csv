@@ -7,3 +7,5 @@ Qwen/Qwen4-35B-A3B:tokenizer-compat,248077,88
 meta-llama/Llama-4-Scout-17B-16E,201135,27
 deepseek-ai/DeepSeek-V4.1-Flash-1017,129280,195
 results/tokenizer/hy_bpe_hf,32000,28626
+results/tokenizer/gemma_plus_8k,270145,8250
+results/tokenizer/gemma_plus_16k,278145,16250
