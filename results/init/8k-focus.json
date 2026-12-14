@@ -1,0 +1,12 @@
+{
+  "base_model": "google/gemma-3-270m",
+  "initialization": "focus",
+  "new_tokens": 8000,
+  "first_new_id": 262145,
+  "vocab_size": 270145,
+  "reload_verified": true,
+  "focus_mixed_tokens": 7999,
+  "focus_fallback_tokens": 1,
+  "focus_corpus": "data/fineweb2_hye/train.txt",
+  "seconds": 1058.3
+}
