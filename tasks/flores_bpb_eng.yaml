@@ -1,0 +1,6 @@
+# Same as flores_bpb_hye, on the English side of FLORES+ (English-regression check).
+include: flores_bpb_hye.yaml
+task: flores_bpb_eng
+dataset_kwargs:
+  data_files:
+    test: data/flores/eng_Latn.devtest.txt
