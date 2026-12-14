@@ -16,6 +16,8 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import urllib.request
+
 from datasets import load_dataset
 
 FINEWEB = "HuggingFaceFW/fineweb-2"
@@ -57,6 +59,22 @@ def dump_flores(lang: str, split: str, out_dir: Path) -> int:
     return len(ds)
 
 
+UD_WESTERN = ("https://raw.githubusercontent.com/UniversalDependencies/"
+              "UD_Western_Armenian-ArmTDP/master/hyw_armtdp-ud-{split}.conllu")
+
+
+def dump_western(out_dir: Path) -> dict:
+    """Western Armenian evaluation text: sentence texts of the UD ArmTDP treebank (CC BY-SA 4.0)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for split in ["test", "dev"]:
+        conllu = urllib.request.urlopen(UD_WESTERN.format(split=split)).read().decode("utf-8")
+        texts = [l[len("# text = "):] for l in conllu.splitlines() if l.startswith("# text = ")]
+        (out_dir / f"hyw.{split}.txt").write_text("\n".join(texts) + "\n", encoding="utf-8", newline="\n")
+        counts[split] = len(texts)
+    return counts
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--train-mb", type=float, default=1000)
@@ -75,6 +93,8 @@ def main():
             for split in ["dev", "devtest"]:
                 n = dump_flores(lang, split, Path("data/flores"))
                 print(f"flores {lang} {split}: {n} sentences")
+        log["western"] = dump_western(Path("data/western"))
+        print("western armenian:", log["western"])
     if not args.skip_train:
         log["train"] = dump_fineweb("train", Path("data/fineweb2_hye/train.txt"), args.train_mb)
         print("train:", log["train"])

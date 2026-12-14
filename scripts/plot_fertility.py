@@ -30,8 +30,8 @@ METRICS = [
 ]
 ARMENIAN = re.compile(r"[Ա-֏]")
 VOCAB_CSV = Path("results/vocab_stats.csv")
-# Powerpuff palette, one colour per dataset: Bubbles blue, Blossom pink, Buttercup green
-plt.rcParams["axes.prop_cycle"] = plt.cycler(color=["#4FB3E8", "#F06EAA", "#6CC24A"])
+# Powerpuff palette, one colour per dataset: Bubbles blue, Blossom pink, Buttercup green, purple
+plt.rcParams["axes.prop_cycle"] = plt.cycler(color=["#4FB3E8", "#F06EAA", "#6CC24A", "#9B6FD1"])  # + purple for Western Armenian
 
 
 def load_tokenizer(name):
@@ -79,7 +79,9 @@ def main():
     w = 0.8 / len(datasets)
 
     # --- figure 1: bar panels ---
-    fig, axes = plt.subplots(1, len(METRICS) + 1, figsize=(5 * (len(METRICS) + 1), 5))
+    # metric panels wide (10 tokenizers x 4 datasets each), vocabulary panel narrower
+    fig, axes = plt.subplots(1, len(METRICS) + 1, figsize=(40, 6),
+                             gridspec_kw={"width_ratios": [3] * len(METRICS) + [1.4]})
     for ax, (col, title) in zip(axes, METRICS):
         for i, ds in enumerate(datasets):
             d = df[df["dataset"] == ds].set_index("label").reindex(order)
