@@ -6,3 +6,4 @@ facebook/nllb-200-distilled-600M,256204,2142
 Qwen/Qwen4-35B-A3B:tokenizer-compat,248077,88
 meta-llama/Llama-4-Scout-17B-16E,201135,27
 deepseek-ai/DeepSeek-V4.1-Flash-1017,129280,195
+results/tokenizer/hy_bpe_hf,32000,28626
