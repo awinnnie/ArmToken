@@ -12,3 +12,4 @@ pyyaml
 python-dotenv
 pandas
 matplotlib
+tabulate

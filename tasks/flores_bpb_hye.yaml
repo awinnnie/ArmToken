@@ -1,0 +1,19 @@
+# Bits-per-byte on FLORES+ hye_Armn devtest (1,012 sentences, each scored on its own).
+# Byte-normalized: total -log2 p(text) / UTF-8 bytes of text, so models with different
+# tokenizers are directly comparable (lower = better).
+# Run from the repo root (data path is relative):  lm_eval ... --include_path tasks --tasks flores_bpb_hye
+task: flores_bpb_hye
+dataset_path: text
+dataset_kwargs:
+  data_files:
+    test: data/flores/hye_Armn.devtest.txt
+test_split: test
+output_type: loglikelihood_rolling
+doc_to_text: ""
+doc_to_target: "{{text}}"
+metric_list:
+  - metric: bits_per_byte
+  - metric: byte_perplexity
+  - metric: word_perplexity
+metadata:
+  version: 1.0

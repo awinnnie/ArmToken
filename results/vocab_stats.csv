@@ -1,0 +1,8 @@
+tokenizer,vocab_size,armenian_tokens
+google/gemma-4-e4b,262144,250
+meta-llama/Llama-3.1-8B,128256,1
+openai/gpt-oss-20b,200019,1735
+facebook/nllb-200-distilled-600M,256204,2142
+Qwen/Qwen4-35B-A3B:tokenizer-compat,248077,88
+meta-llama/Llama-4-Scout-17B-16E,201135,27
+deepseek-ai/DeepSeek-V4.1-Flash-1017,129280,195
