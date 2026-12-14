@@ -79,11 +79,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", nargs="+", required=True)
     p.add_argument("--tokenizers", nargs="+", default=DEFAULT_TOKENIZERS)
+    p.add_argument("--add", nargs="+", default=[], help="extra tokenizers (e.g. our own) on top of --tokenizers")
     p.add_argument("--max-lines", type=int, default=5000)
     p.add_argument("--out", default="results/fertility")
     args = p.parse_args()
 
     rows = []
+    args.tokenizers = args.tokenizers + args.add
     for name in args.tokenizers:
         try:
             tok = load_tokenizer(name)
