@@ -1,0 +1,9 @@
+{
+  "base_model": "google/gemma-3-270m",
+  "initialization": "subword-average",
+  "new_tokens": 8000,
+  "first_new_id": 262145,
+  "vocab_size": 270145,
+  "reload_verified": true,
+  "seconds": 27.1
+}
