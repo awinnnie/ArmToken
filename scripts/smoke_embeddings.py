@@ -88,8 +88,8 @@ def main():
     first_id = info["first_new_id"]
     tokenizer = AutoTokenizer.from_pretrained(args.checkpoint)
     model = AutoModelForCausalLM.from_pretrained(args.checkpoint, dtype=torch.float32)
-    if first_id + 8000 != len(tokenizer) or len(tokenizer) != len(tied_weight(model)):
-        raise ValueError("Expected the Gemma 8k graft.")
+    if first_id + info["new_tokens"] != len(tokenizer) or len(tokenizer) != len(tied_weight(model)):
+        raise ValueError("Checkpoint vocabulary does not match its initialization.json.")
     batches = sample_batches(tokenizer, args.corpus, first_id)
     before = frozen_digest(model, first_id)
     initial = tied_weight(model)[first_id:].detach().clone()

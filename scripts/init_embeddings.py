@@ -1,4 +1,13 @@
-"""Create a Gemma + 8k checkpoint with initialized Armenian embeddings."""
+"""Step 5: create a Gemma + 8k (or 16k) checkpoint with initialized Armenian embeddings.
+
+Usage:
+  python scripts/init_embeddings.py --method mean
+  python scripts/init_embeddings.py --method subword-average
+  python scripts/init_embeddings.py --method focus          # ~20-60 min (fastText on 1 GB)
+  python scripts/init_embeddings.py --method subword-average --tokenizer results/tokenizer/gemma_plus_16k
+
+Saves checkpoints/<size>-<method>/ (gitignored) and appends a line to results/run_log.jsonl.
+"""
 
 import argparse
 import json
@@ -6,72 +15,16 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import sys
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from focus_embeddings import focus_average
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from armtok.init_embeddings import first_new_id, initialize_embeddings  # noqa: E402
 
 BASE_MODEL = "google/gemma-3-270m"
 GRAFTED_TOKENIZER = Path("results/tokenizer/gemma_plus_8k")
-
-
-def first_new_id(base_tokenizer, tokenizer, added_tokens):
-    base_vocab = base_tokenizer.get_vocab()
-    vocab = tokenizer.get_vocab()
-    if any(vocab.get(token) != token_id for token, token_id in base_vocab.items()):
-        raise ValueError("The grafted tokenizer changed one or more original token IDs.")
-
-    first_id = max(base_vocab.values()) + 1
-    new_vocab = {token: token_id for token, token_id in vocab.items() if token not in base_vocab}
-    expected = {token: token_id for token_id, token in enumerate(added_tokens, start=first_id)}
-    if len(added_tokens) != 8000 or new_vocab != expected or len(tokenizer) != first_id + 8000:
-        raise ValueError("Expected the saved 8k graft with 8,000 consecutive new token IDs.")
-    return first_id
-
-
-def subword_average(original, base_tokenizer, added_tokens):
-    # Gemma's ▁ represents a space, including at the start of a token.
-    texts = [token.replace("▁", " ") for token in added_tokens]
-    pieces = base_tokenizer(texts, add_special_tokens=False)["input_ids"]
-    averages = []
-    for token, ids in zip(added_tokens, pieces, strict=True):
-        if not ids or any(
-            index < 0 or index >= original.shape[0] or index == base_tokenizer.unk_token_id
-            for index in ids
-        ):
-            raise ValueError(f"Cannot initialize {token!r} from original Gemma token IDs: {ids}")
-        averages.append(original[ids].mean(dim=0, dtype=torch.float32))
-    return torch.stack(averages)
-
-
-@torch.no_grad()
-def initialize_embeddings(
-    model, base_tokenizer, added_tokens, first_id, method, tokenizer=None, corpus=None
-):
-    original = model.get_input_embeddings().weight
-    if model.get_output_embeddings().weight is not original:
-        raise ValueError("Expected Gemma to have tied input and output weights.")
-
-    # The tokenizer can include a special ID beyond the original embedding table.
-    original = original[:first_id]
-    metadata = {}
-    if method == "mean":
-        mean = original.mean(dim=0, dtype=torch.float32)
-        expected = mean.expand(len(added_tokens), -1)
-    elif method == "focus":
-        expected, metadata = focus_average(original, tokenizer, added_tokens, corpus)
-    else:
-        expected = subword_average(original, base_tokenizer, added_tokens)
-
-    vocab_size = first_id + len(added_tokens)
-    model.resize_token_embeddings(vocab_size, mean_resizing=False)
-    weight = model.get_input_embeddings().weight
-    if weight.shape[0] != vocab_size or model.get_output_embeddings().weight is not weight:
-        raise RuntimeError("Gemma did not resize its tied embedding table correctly.")
-
-    expected = expected.to(weight.dtype)
-    weight[first_id:].copy_(expected)
-    return expected, metadata
 
 
 def main():
@@ -86,7 +39,8 @@ def main():
     parser.add_argument("--output", type=Path, help="Defaults to checkpoints/8k-<method>")
     args = parser.parse_args()
     if args.output is None:
-        args.output = Path("checkpoints") / f"8k-{args.method}"
+        size = args.tokenizer.name.removeprefix("gemma_plus_")  # "8k" / "16k"
+        args.output = Path("checkpoints") / f"{size}-{args.method}"
 
     if args.output.exists():
         parser.error(f"Output already exists: {args.output}. Choose a new --output path.")
@@ -139,6 +93,9 @@ def main():
         (checkpoint / "initialization.json").write_text(json.dumps(summary, indent=2) + "\n")
         checkpoint.rename(args.output)
 
+    with open("results/run_log.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"step": "05_init", "output": str(args.output), **summary,
+                            "date": time.strftime("%Y-%m-%d %H:%M:%S")}) + "\n")
     print(f"Saved verified checkpoint to {args.output}")
     print(json.dumps(summary, indent=2))
 
