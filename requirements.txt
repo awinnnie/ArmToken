@@ -13,3 +13,4 @@ python-dotenv
 pandas
 matplotlib
 tabulate
+fasttext-wheel
