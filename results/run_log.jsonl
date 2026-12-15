@@ -32,3 +32,4 @@
 {"step": "01_fertility", "date": "2026-12-15 20:08:49", "tokenizers": ["Metric-AI/Ayb-0.5-0.8B"], "data": ["data/fineweb2_hye/heldout.txt", "data/flores/hye_Armn.devtest.txt", "data/western/hyw.test.txt", "data/flores/eng_Latn.devtest.txt"]}
 {"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 21:56:33"}
 {"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora", "8k-subword-average-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 23:15:51"}
+{"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora", "8k-subword-average-lora", "8k-mean-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 23:21:05"}
