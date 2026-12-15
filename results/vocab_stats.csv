@@ -9,3 +9,4 @@ deepseek-ai/DeepSeek-V4.1-Flash-1017,129280,195
 results/tokenizer/hy_bpe_hf,32000,28626
 results/tokenizer/gemma_plus_8k,270145,8250
 results/tokenizer/gemma_plus_16k,278145,16250
+Metric-AI/Ayb-0.5-0.8B,250635,2611
