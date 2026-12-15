@@ -33,3 +33,4 @@
 {"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 21:56:33"}
 {"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora", "8k-subword-average-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 23:15:51"}
 {"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora", "8k-subword-average-lora", "8k-mean-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 23:21:05"}
+{"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora", "8k-subword-average-lora", "8k-mean-lora", "8k-tokalign-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 23:23:25"}

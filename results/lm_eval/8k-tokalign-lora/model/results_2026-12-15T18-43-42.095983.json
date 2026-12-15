@@ -1,0 +1,917 @@
+{
+  "results": {
+    "belebele_hye_Armn": {
+      "name": "belebele_hye_Armn",
+      "alias": "belebele_hye_Armn",
+      "sample_len": 900,
+      "acc,none": 0.23555555555555555,
+      "acc_stderr,none": 0.014152716079132644,
+      "acc_norm,none": 0.23555555555555555,
+      "acc_norm_stderr,none": 0.014152716079132644
+    },
+    "include_base_44_armenian_driving_license": {
+      "name": "include_base_44_armenian_driving_license",
+      "alias": "include_base_44_armenian_driving_license",
+      "sample_len": 79,
+      "acc,none": 0.22784810126582278,
+      "acc_stderr,none": 0.04749269093771061
+    },
+    "include_base_44_armenian_social_science": {
+      "name": "include_base_44_armenian_social_science",
+      "alias": "include_base_44_armenian_social_science",
+      "sample_len": 196,
+      "acc,none": 0.29081632653061223,
+      "acc_stderr,none": 0.03252156607969805
+    },
+    "include_base_44_armenian_arts_humanities": {
+      "name": "include_base_44_armenian_arts_humanities",
+      "alias": "include_base_44_armenian_arts_humanities",
+      "sample_len": 225,
+      "acc,none": 0.24888888888888888,
+      "acc_stderr,none": 0.028888888888888888
+    },
+    "include_base_44_armenian_stem": {
+      "name": "include_base_44_armenian_stem",
+      "alias": "include_base_44_armenian_stem",
+      "sample_len": 50,
+      "acc,none": 0.26,
+      "acc_stderr,none": 0.06266203485560373
+    },
+    "multiblimp_hye": {
+      "name": "multiblimp_hye",
+      "alias": "multiblimp_hye",
+      "sample_len": 1415,
+      "acc,none": 0.9434628975265018,
+      "acc_stderr,none": 0.006141924616085275,
+      "acc_norm,none": 0.9222614840989399,
+      "acc_norm_stderr,none": 0.007120663351653541
+    },
+    "flores_bpb_hye": {
+      "name": "flores_bpb_hye",
+      "alias": "flores_bpb_hye",
+      "sample_len": 1012,
+      "word_perplexity,none": 15241.159991092083,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 1.9925369912324027,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 0.9946065079407979,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "flores_chrf_en_hy": {
+      "name": "flores_chrf_en_hy",
+      "alias": "flores_chrf_en_hy",
+      "sample_len": 1012,
+      "chrf,none": 9.22449497857173,
+      "chrf_stderr,none": 0.13658814197588057
+    },
+    "western_bpb_hyw": {
+      "name": "western_bpb_hyw",
+      "alias": "western_bpb_hyw",
+      "sample_len": 677,
+      "word_perplexity,none": 721454.0369922922,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.8416407398873793,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.5067241705042616,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "belebele_eng_Latn": {
+      "name": "belebele_eng_Latn",
+      "alias": "belebele_eng_Latn",
+      "sample_len": 900,
+      "acc,none": 0.2311111111111111,
+      "acc_stderr,none": 0.014059256663218207,
+      "acc_norm,none": 0.2311111111111111,
+      "acc_norm_stderr,none": 0.014059256663218207
+    },
+    "flores_bpb_eng": {
+      "name": "flores_bpb_eng",
+      "alias": "flores_bpb_eng",
+      "sample_len": 1012,
+      "word_perplexity,none": 407.7774304334584,
+      "word_perplexity_stderr,none": "N/A",
+      "byte_perplexity,none": 2.708931050838759,
+      "byte_perplexity_stderr,none": "N/A",
+      "bits_per_byte,none": 1.4377236737618173,
+      "bits_per_byte_stderr,none": "N/A"
+    },
+    "include_base_44_armenian": {
+      "alias": "include_base_44_armenian",
+      "name": "include_base_44_armenian",
+      "sample_len": 550,
+      "acc,none": 0.26181818181818184,
+      "acc_stderr,none": 0.01878816358419422,
+      "sample_count": {
+        "acc,none": 550
+      }
+    }
+  },
+  "groups": {
+    "include_base_44_armenian": {
+      "alias": "include_base_44_armenian",
+      "name": "include_base_44_armenian",
+      "sample_len": 550,
+      "acc,none": 0.26181818181818184,
+      "acc_stderr,none": 0.01878816358419422,
+      "sample_count": {
+        "acc,none": 550
+      }
+    }
+  },
+  "group_subtasks": {
+    "include_base_44_armenian": [
+      "include_base_44_armenian_driving_license",
+      "include_base_44_armenian_social_science",
+      "include_base_44_armenian_arts_humanities",
+      "include_base_44_armenian_stem"
+    ]
+  },
+  "configs": {
+    "belebele_eng_Latn": {
+      "task": "belebele_eng_Latn",
+      "dataset_path": "facebook/belebele",
+      "dataset_name": "eng_Latn",
+      "test_split": "test",
+      "fewshot_split": "test",
+      "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+      "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n",
+        "split": "test",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{question}}",
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/belebele/belebele_eng_Latn.yaml"
+      }
+    },
+    "belebele_hye_Armn": {
+      "task": "belebele_hye_Armn",
+      "dataset_path": "facebook/belebele",
+      "dataset_name": "hye_Armn",
+      "test_split": "test",
+      "fewshot_split": "test",
+      "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+      "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "first_n",
+        "split": "test",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "P: {{flores_passage}}\nQ: {{question.strip()}}\nA: {{mc_answer1}}\nB: {{mc_answer2}}\nC: {{mc_answer3}}\nD: {{mc_answer4}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "{{['1', '2', '3', '4'].index(correct_answer_num)}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": true,
+      "doc_to_decontamination_query": "{{question}}",
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/belebele/belebele_hye_Armn.yaml"
+      }
+    },
+    "flores_bpb_eng": {
+      "task": "flores_bpb_eng",
+      "dataset_path": "text",
+      "dataset_kwargs": {
+        "data_files": {
+          "test": "data/flores/eng_Latn.devtest.txt"
+        }
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte"
+        },
+        {
+          "metric": "byte_perplexity"
+        },
+        {
+          "metric": "word_perplexity"
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "tasks/flores_bpb_eng.yaml"
+      }
+    },
+    "flores_bpb_hye": {
+      "task": "flores_bpb_hye",
+      "dataset_path": "text",
+      "dataset_kwargs": {
+        "data_files": {
+          "test": "data/flores/hye_Armn.devtest.txt"
+        }
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte"
+        },
+        {
+          "metric": "byte_perplexity"
+        },
+        {
+          "metric": "word_perplexity"
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "tasks/flores_bpb_hye.yaml"
+      }
+    },
+    "flores_chrf_en_hy": {
+      "task": "flores_chrf_en_hy",
+      "dataset_path": "json",
+      "dataset_kwargs": {
+        "data_files": {
+          "dev": "data/flores/en_hy.dev.jsonl",
+          "devtest": "data/flores/en_hy.devtest.jsonl"
+        }
+      },
+      "test_split": "devtest",
+      "fewshot_split": "dev",
+      "doc_to_text": "English: {{en}}\nArmenian:",
+      "doc_to_target": " {{hy}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": "dev",
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "English: {{en}}\nArmenian:",
+        "doc_to_choice": null,
+        "doc_to_target": " {{hy}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 5,
+      "metric_list": [
+        {
+          "metric": "chrf",
+          "aggregation": "chrf",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "generate_until",
+      "generation_kwargs": {
+        "until": [
+          "\n"
+        ],
+        "do_sample": false,
+        "max_gen_toks": 256
+      },
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "tasks/flores_chrf_en_hy.yaml"
+      }
+    },
+    "include_base_44_armenian_arts_humanities": {
+      "task": "include_base_44_armenian_arts_humanities",
+      "dataset_path": "CohereForAI/include-base-44",
+      "dataset_name": "Armenian",
+      "test_split": "test",
+      "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Arts & Humanities')",
+      "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following is multiple-choice question about Arts & Humanities.",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Arts & Humanities')",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "answer",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/include/default/Armenian/include_base_44_armenian_arts_humanities.yaml"
+      }
+    },
+    "include_base_44_armenian_driving_license": {
+      "task": "include_base_44_armenian_driving_license",
+      "dataset_path": "CohereForAI/include-base-44",
+      "dataset_name": "Armenian",
+      "test_split": "test",
+      "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Driving License')",
+      "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following is multiple-choice question about Driving License.",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Driving License')",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "answer",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/include/default/Armenian/include_base_44_armenian_driving_license.yaml"
+      }
+    },
+    "include_base_44_armenian_social_science": {
+      "task": "include_base_44_armenian_social_science",
+      "dataset_path": "CohereForAI/include-base-44",
+      "dataset_name": "Armenian",
+      "test_split": "test",
+      "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Social Science')",
+      "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following is multiple-choice question about Social Science.",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='Social Science')",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "answer",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/include/default/Armenian/include_base_44_armenian_social_science.yaml"
+      }
+    },
+    "include_base_44_armenian_stem": {
+      "task": "include_base_44_armenian_stem",
+      "dataset_path": "CohereForAI/include-base-44",
+      "dataset_name": "Armenian",
+      "test_split": "test",
+      "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='STEM')",
+      "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+      "doc_to_target": "answer",
+      "unsafe_code": false,
+      "doc_to_choice": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "The following is multiple-choice question about STEM.",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "functools.partial(<function process_docs at 0x7cb7e8136480>, category='STEM')",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{question.strip()}}\nA. {{option_a}}\nB. {{option_b}}\nC. {{option_c}}\n D. {{option_d}}\nAnswer:",
+        "doc_to_choice": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "doc_to_target": "answer",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/include/default/Armenian/include_base_44_armenian_stem.yaml"
+      }
+    },
+    "multiblimp_hye": {
+      "task": "multiblimp_hye",
+      "dataset_path": "jumelet/multiblimp",
+      "dataset_name": "hye",
+      "test_split": "train",
+      "doc_to_text": "",
+      "doc_to_target": 0,
+      "unsafe_code": false,
+      "doc_to_choice": "{{[sen,wrong_sen]}}",
+      "description": "",
+      "target_delimiter": "",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": "{{[sen,wrong_sen]}}",
+        "doc_to_target": 0,
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": ""
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "/usr/local/lib/python3.13/dist-packages/lm_eval/tasks/multiblimp/multiblimp_hye.yaml"
+      }
+    },
+    "western_bpb_hyw": {
+      "task": "western_bpb_hyw",
+      "dataset_path": "text",
+      "dataset_kwargs": {
+        "data_files": {
+          "test": "data/western/hyw.test.txt"
+        }
+      },
+      "test_split": "test",
+      "doc_to_text": "",
+      "doc_to_target": "{{text}}",
+      "unsafe_code": false,
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": null,
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "",
+        "doc_to_choice": null,
+        "doc_to_target": "{{text}}",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "bits_per_byte"
+        },
+        {
+          "metric": "byte_perplexity"
+        },
+        {
+          "metric": "word_perplexity"
+        }
+      ],
+      "output_type": "loglikelihood_rolling",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+        "dtype": "float32",
+        "max_length": 2048,
+        "config_source": "tasks/western_bpb_hyw.yaml"
+      }
+    }
+  },
+  "versions": {
+    "belebele_eng_Latn": 0.0,
+    "belebele_hye_Armn": 0.0,
+    "flores_bpb_eng": 1.0,
+    "flores_bpb_hye": 1.0,
+    "flores_chrf_en_hy": 1.0,
+    "include_base_44_armenian": "0.0",
+    "include_base_44_armenian_arts_humanities": 0.0,
+    "include_base_44_armenian_driving_license": 0.0,
+    "include_base_44_armenian_social_science": 0.0,
+    "include_base_44_armenian_stem": 0.0,
+    "multiblimp_hye": 0,
+    "western_bpb_hyw": 1.0
+  },
+  "n-shot": {
+    "belebele_eng_Latn": 0,
+    "belebele_hye_Armn": 0,
+    "flores_bpb_eng": 0,
+    "flores_bpb_hye": 0,
+    "flores_chrf_en_hy": 5,
+    "include_base_44_armenian": 0,
+    "include_base_44_armenian_arts_humanities": 0,
+    "include_base_44_armenian_driving_license": 0,
+    "include_base_44_armenian_social_science": 0,
+    "include_base_44_armenian_stem": 0,
+    "multiblimp_hye": 0,
+    "western_bpb_hyw": 0
+  },
+  "higher_is_better": {
+    "belebele_eng_Latn": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "belebele_hye_Armn": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "flores_bpb_eng": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "flores_bpb_hye": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    },
+    "flores_chrf_en_hy": {
+      "chrf": true
+    },
+    "include_base_44_armenian": {
+      "acc": true
+    },
+    "include_base_44_armenian_arts_humanities": {
+      "acc": true
+    },
+    "include_base_44_armenian_driving_license": {
+      "acc": true
+    },
+    "include_base_44_armenian_social_science": {
+      "acc": true
+    },
+    "include_base_44_armenian_stem": {
+      "acc": true
+    },
+    "multiblimp_hye": {
+      "acc": true,
+      "acc_norm": true
+    },
+    "western_bpb_hyw": {
+      "bits_per_byte": false,
+      "byte_perplexity": false,
+      "word_perplexity": false
+    }
+  },
+  "n-samples": {
+    "belebele_hye_Armn": {
+      "original": 900,
+      "effective": 900
+    },
+    "include_base_44_armenian_driving_license": {
+      "original": 79,
+      "effective": 79
+    },
+    "include_base_44_armenian_social_science": {
+      "original": 196,
+      "effective": 196
+    },
+    "include_base_44_armenian_arts_humanities": {
+      "original": 225,
+      "effective": 225
+    },
+    "include_base_44_armenian_stem": {
+      "original": 50,
+      "effective": 50
+    },
+    "multiblimp_hye": {
+      "original": 1415,
+      "effective": 1415
+    },
+    "flores_bpb_hye": {
+      "original": 1012,
+      "effective": 1012
+    },
+    "flores_chrf_en_hy": {
+      "original": 1012,
+      "effective": 1012
+    },
+    "western_bpb_hyw": {
+      "original": 677,
+      "effective": 677
+    },
+    "belebele_eng_Latn": {
+      "original": 900,
+      "effective": 900
+    },
+    "flores_bpb_eng": {
+      "original": 1012,
+      "effective": 1012
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+      "dtype": "float32",
+      "max_length": 2048
+    },
+    "model_num_parameters": 273218816,
+    "model_dtype": "torch.float32",
+    "model_revision": "main",
+    "model_sha": "",
+    "batch_size": "8",
+    "batch_sizes": [],
+    "device": "cuda:0",
+    "use_cache": "/content/drive/MyDrive/ArmToken/eval/cache/8k-tokalign-lora",
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 1234,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": "6a12bf6",
+  "date": 1797356807.8950863,
+  "pretty_env_info": "PyTorch version: 2.14.1+cu130\nIs debug build: False\nCUDA used to build PyTorch: 13.0\nROCM used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.5 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nClang version: Could not collect\nCMake version: version 3.31.10\nLibc version: glibc-2.39\n\nPython version: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0] (64-bit runtime)\nPython platform: Linux-6.6.159+-x86_64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: 13.0.88\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: Tesla T4\nNvidia driver version: 580.82.07\ncuDNN version: Probably one of the following:\n/usr/lib/x86_64-linux-gnu/libcudnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_adv.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_cnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_precompiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_runtime_compiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_graph.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_heuristic.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_ops.so.9.14.0\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.00GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                3\nBogoMIPS:                                4000.29\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                1 MiB (1 instance)\nL3 cache:                                38.5 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable; SMT Host state unknown\nVulnerability Meltdown:                  Vulnerable\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected\n\nVersions of relevant libraries:\n[pip3] intel-cmplr-lib-ur==2025.3.3\n[pip3] intel-openmp==2025.3.3\n[pip3] mkl==2025.3.1\n[pip3] numpy==2.4.6\n[pip3] nvidia-cublas==13.1.1.3\n[pip3] nvidia-cublas-cu12==12.9.3.13\n[pip3] nvidia-cuda-cupti==13.0.85\n[pip3] nvidia-cuda-cupti-cu12==12.9.79\n[pip3] nvidia-cuda-nvrtc==13.0.88\n[pip3] nvidia-cuda-nvrtc-cu12==12.9.86\n[pip3] nvidia-cuda-runtime==13.0.96\n[pip3] nvidia-cuda-runtime-cu12==12.9.79\n[pip3] nvidia-cudnn-cu12==9.29.0.40\n[pip3] nvidia-cudnn-cu13==9.24.0.43\n[pip3] nvidia-cufft==12.0.0.61\n[pip3] nvidia-cufft-cu12==11.4.1.4\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-curand-cu12==10.3.10.19\n[pip3] nvidia-cusolver==12.0.4.66\n[pip3] nvidia-cusolver-cu12==11.7.5.82\n[pip3] nvidia-cusparse==12.6.3.3\n[pip3] nvidia-cusparse-cu12==12.5.10.65\n[pip3] nvidia-cusparselt-cu13==0.8.1\n[pip3] nvidia-nccl-cu12==2.32.7\n[pip3] nvidia-nccl-cu13==2.30.7\n[pip3] nvidia-nvjitlink==13.5.37\n[pip3] nvidia-nvjitlink-cu12==12.9.86\n[pip3] nvidia-nvtx==13.0.85\n[pip3] nvtx==0.2.17\n[pip3] onemkl-license==2025.3.1\n[pip3] optree==0.20.0\n[pip3] tbb==2022.3.1\n[pip3] tcmlib==1.6.0\n[pip3] torch==2.14.1+cu130\n[pip3] torchaudio==2.11.0+cu130\n[pip3] torchcodec==0.17.0+cu130\n[pip3] torchdata==0.11.0\n[pip3] torchsummary==1.5.1\n[pip3] torchtune==0.6.1\n[pip3] torchvision==0.29.1+cu130\n[pip3] triton==3.8.0\n[pip3] umf==1.0.3\n[conda] Could not collect",
+  "transformers_version": "5.16.0",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<pad>",
+    "0"
+  ],
+  "tokenizer_eos_token": [
+    "<eos>",
+    "1"
+  ],
+  "tokenizer_bos_token": [
+    "<bos>",
+    "2"
+  ],
+  "eot_token_id": 1,
+  "max_length": 2048,
+  "task_hashes": {
+    "belebele_hye_Armn": "395fed8fba210687d310030844bba69a9010ef6c109c539346659c043fcd6cb3",
+    "include_base_44_armenian_driving_license": "be7335272210428c16efee0a1d2a7bce7f2ace12771b9196851b6b22daa3b164",
+    "include_base_44_armenian_social_science": "3b1657b90ccd13823febb424a1c0809d4bba4edc802f85c1f5a19187c58dec32",
+    "include_base_44_armenian_arts_humanities": "df5e82d86606bf63523918d9381986468d3cacde82e620160732de210b0457fd",
+    "include_base_44_armenian_stem": "6f493259bb850e60e4798fed899071df758f65c01433305f69fda5dfe3f76bb9",
+    "multiblimp_hye": "4ca8173165ed54f78cfdc4936adb35a885cc932f2338753cea7b53cfa75a0f0c",
+    "flores_bpb_hye": "5f1b053c13d062805f0e32f209f551107c7c8b52ce1150fc97cb023f693f0852",
+    "flores_chrf_en_hy": "ffc751c49453766ffe63355b41d710e99b17644122e7184b591e92de24236c23",
+    "western_bpb_hyw": "84e87886a040a6316325f1a5784a269f48118623544455af6f23077f5bf51914",
+    "belebele_eng_Latn": "dad38ff225cb8598f6df4cd4ac4224f9fc2b6f75b5deeb1e3a0a1fb55840518d",
+    "flores_bpb_eng": "9fc4e6b975ee9e1c3c84eaf6ec36ef07835522d825b8e9633ad6ffd77e0b7f40"
+  },
+  "model_source": "hf",
+  "model_name": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora",
+  "model_name_sanitized": "__root__.cache__huggingface__hub__models--ArmToken--armtoken-8k-checkpoints__snapshots__1ef3aae07e54d7b10fd3e0664a17d7d13540aaac__8k-tokalign-lora",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "3424.2660376200006"
+}
