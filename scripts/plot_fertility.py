@@ -1,4 +1,4 @@
-"""Step 1c: plot tokenizer metrics from results/fertility.csv.
+"""Step 1c: plot tokenizer metrics from results/fertility.csv (+ results/fertility_ayb.csv).
 
 Writes:
   results/vocab_stats.csv          per tokenizer: total vocab size, # tokens containing Armenian letters
@@ -12,7 +12,7 @@ Decoding (not the raw vocab string) is needed because byte-level BPE (Qwen, Llam
 stores tokens as byte-mapped symbols.
 
 Usage:
-  python scripts/plot_fertility.py [--csv results/fertility.csv]
+  python scripts/plot_fertility.py [--csv results/fertility.csv results/fertility_ayb.csv]
 """
 import argparse
 import re
@@ -62,10 +62,10 @@ def vocab_stats(names):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--csv", default="results/fertility.csv")
+    p.add_argument("--csv", nargs="+", default=["results/fertility.csv", "results/fertility_ayb.csv"])
     args = p.parse_args()
 
-    df = pd.read_csv(args.csv)
+    df = pd.concat([pd.read_csv(f) for f in args.csv if Path(f).exists()], ignore_index=True)
     vs = vocab_stats(df["tokenizer"].unique())
     df = df.drop(columns=["vocab_size"], errors="ignore").merge(vs, on="tokenizer")
     df["short"] = df["tokenizer"].str.split(":").str[0].str.split("/").str[-1]
@@ -79,8 +79,8 @@ def main():
     w = 0.8 / len(datasets)
 
     # --- figure 1: bar panels ---
-    # metric panels wide (10 tokenizers x 4 datasets each), vocabulary panel narrower
-    fig, axes = plt.subplots(1, len(METRICS) + 1, figsize=(40, 6),
+    # metric panels wide (11 tokenizers x 4 datasets each), vocabulary panel narrower
+    fig, axes = plt.subplots(1, len(METRICS) + 1, figsize=(44, 6),
                              gridspec_kw={"width_ratios": [3] * len(METRICS) + [1.4]})
     for ax, (col, title) in zip(axes, METRICS):
         for i, ds in enumerate(datasets):
