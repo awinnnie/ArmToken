@@ -7,3 +7,4 @@
 | base  | flores_chrf_en_hy | chrf          | 1012 | 11.476  | [11.135, 11.808] |
 | base  | belebele_eng_Latn | acc           |  900 |  0.2489 | [0.221, 0.278]   |
 | base  | flores_bpb_eng    | bits_per_byte | 1012 |  1.3294 | [1.314, 1.345]   |
+| base  | western_bpb_hyw   | bits_per_byte |  677 |  1.7468 | [1.722, 1.773]   |
