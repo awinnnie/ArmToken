@@ -4,6 +4,7 @@ mean            every new row = average of all original rows (the paper's failin
 subword-average new row = average of the original rows of the pieces original Gemma
                 splits the token into
 focus           FOCUS (Dobler & de Melo, 2023), see armtok.focus
+tokalign        TokAlign (Li et al., 2025), adapted to extension, see armtok.tokalign
 
 Gemma-3-270M ties its input embeddings and output layer, so one matrix is initialized.
 """
@@ -11,6 +12,7 @@ Gemma-3-270M ties its input embeddings and output layer, so one matrix is initia
 import torch
 
 from armtok.focus import focus_average
+from armtok.tokalign import tokalign_average
 
 
 def first_new_id(base_tokenizer, tokenizer, added_tokens):
@@ -58,6 +60,8 @@ def initialize_embeddings(
         expected = mean.expand(len(added_tokens), -1)
     elif method == "focus":
         expected, metadata = focus_average(original, tokenizer, added_tokens, corpus)
+    elif method == "tokalign":
+        expected, metadata = tokalign_average(original, base_tokenizer, tokenizer, added_tokens, corpus)
     else:
         expected = subword_average(original, base_tokenizer, added_tokens)
 

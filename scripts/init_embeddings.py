@@ -4,6 +4,7 @@ Usage:
   python scripts/init_embeddings.py --method mean
   python scripts/init_embeddings.py --method subword-average
   python scripts/init_embeddings.py --method focus          # ~20-60 min (fastText on 1 GB)
+  python scripts/init_embeddings.py --method tokalign       # GloVe on 150k paragraphs, twice
   python scripts/init_embeddings.py --method subword-average --tokenizer results/tokenizer/gemma_plus_16k
 
 Saves checkpoints/<size>-<method>/ (gitignored) and appends a line to results/run_log.jsonl.
@@ -31,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=BASE_MODEL, help="Base Gemma model ID or local path")
     parser.add_argument("--tokenizer", type=Path, default=GRAFTED_TOKENIZER)
-    parser.add_argument("--method", choices=("mean", "subword-average", "focus"), default="mean")
+    parser.add_argument("--method", choices=("mean", "subword-average", "focus", "tokalign"), default="mean")
     parser.add_argument(
         "--focus-corpus", type=Path, default=Path("data/fineweb2_hye/train.txt"),
         help="Armenian training text used to learn temporary fastText token vectors",
@@ -45,7 +46,7 @@ def main():
     if args.output.exists():
         parser.error(f"Output already exists: {args.output}. Choose a new --output path.")
 
-    if args.method == "focus" and not args.focus_corpus.is_file():
+    if args.method in ("focus", "tokalign") and not args.focus_corpus.is_file():
         parser.error(f"FOCUS corpus missing: {args.focus_corpus}. Supply it with --focus-corpus.")
 
     start = time.perf_counter()
@@ -57,8 +58,8 @@ def main():
     expected, metadata = initialize_embeddings(
         model, base_tokenizer, added_tokens, first_id, args.method, tokenizer, args.focus_corpus
     )
-    if args.method == "focus":
-        metadata["focus_corpus"] = str(args.focus_corpus)
+    if args.method in ("focus", "tokalign"):
+        metadata["corpus"] = str(args.focus_corpus)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".init-", dir=args.output.parent) as temp_dir:
