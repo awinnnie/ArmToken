@@ -1,0 +1,18 @@
+{
+  "step": "09_eval",
+  "name": "8k-mean-lora",
+  "hf": "ArmToken/armtoken-8k-checkpoints/8k-mean-lora",
+  "revision": "1ef3aae07e54d7b10fd3e0664a17d7d13540aaac",
+  "code_commit": "6a12bf6846a7d5ef0418af79cd54ae43cf797930",
+  "tasks": "flores_chrf_en_hy",
+  "gen_kwargs": "eos_token_id=1",
+  "device": "Tesla T4",
+  "batch": 8,
+  "minutes": 21.7,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.16.0",
+    "lm_eval": "0.4.13"
+  },
+  "date": "2026-12-15 21:05:15"
+}
