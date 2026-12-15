@@ -30,3 +30,4 @@
 {"step": "bootstrap_ci", "runs": ["base"], "baseline": null, "n_resamples": 1000, "seed": 0, "date": "2026-12-15 19:19:22"}
 {"step": "05_init", "output": "checkpoints\\16k-subword-average", "base_model": "google/gemma-3-270m", "initialization": "subword-average", "new_tokens": 16000, "first_new_id": 262145, "vocab_size": 278145, "reload_verified": true, "seconds": 29.1, "date": "2026-12-15 19:48:09"}
 {"step": "01_fertility", "date": "2026-12-15 20:08:49", "tokenizers": ["Metric-AI/Ayb-0.5-0.8B"], "data": ["data/fineweb2_hye/heldout.txt", "data/flores/hye_Armn.devtest.txt", "data/western/hyw.test.txt", "data/flores/eng_Latn.devtest.txt"]}
+{"step": "bootstrap_ci", "runs": ["base", "8k-focus-lora"], "baseline": "base", "n_resamples": 1000, "seed": 0, "date": "2026-12-15 21:56:33"}
