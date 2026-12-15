@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArmToken: Armenian tokenizer race</title>
+<style>
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #222B36; max-width: 1100px; margin: 32px auto; padding: 0 20px; }
+  h1 { font-family: Cambria, Georgia, serif; color: #1B2A41; margin-bottom: 4px; }
+  .sub { color: #5B7083; margin-top: 0; }
+  textarea { width: 100%; font-size: 20px; padding: 10px; border: 1px solid #A9B4C0; border-radius: 8px; box-sizing: border-box; font-family: Sylfaen, "Noto Sans Armenian", sans-serif; }
+  .ex button { margin: 6px 6px 0 0; padding: 4px 10px; border: 1px solid #D5DBE1; border-radius: 14px; background: #F3F5F8; cursor: pointer; font-size: 14px; }
+  .cols { display: flex; gap: 32px; margin-top: 22px; flex-wrap: wrap; }
+  .col { flex: 1 1 420px; }
+  .count { font-family: Cambria, Georgia, serif; font-size: 46px; font-weight: 700; margin: 0; }
+  .lab { color: #5B7083; font-size: 15px; margin: 0 0 8px; }
+  .chips { line-height: 2.4; font-size: 20px; font-family: Sylfaen, "Noto Sans Armenian", sans-serif; }
+  .chip { display: inline-block; padding: 1px 7px; margin: 2px; border-radius: 8px; background: #EEF1F5; }
+  .chip.new { background: #F28C28; color: white; }
+  #status { color: #5B7083; }
+  a { color: #2E86AB; }
+</style>
+</head>
+<body>
+<h1>Armenian tokenizer race</h1>
+<p class="sub">Left: Gemma's tokenizer. Right: the same tokenizer with our 8,000 grafted Armenian tokens (orange).
+  English is tokenized exactly as before. Everything runs in your browser.
+  Project: <a href="https://github.com/awinnnie/ArmToken">github.com/awinnnie/ArmToken</a></p>
+<textarea id="text" rows="3">«Մենք հիմա ունենք 4 ամսական մկներ, որոնք նախկինում շաքարային դիաբետ ունեին», - ավելացրեց նա։</textarea>
+<div class="ex" id="examples"></div>
+<p id="status">Loading tokenizers (about 30 MB, once)…</p>
+<div class="cols">
+  <div class="col"><p class="count" id="nb" style="color:#1B2A41"></p><p class="lab" id="lb"></p><div class="chips" id="cb"></div></div>
+  <div class="col"><p class="count" id="no" style="color:#F28C28"></p><p class="lab" id="lo"></p><div class="chips" id="co"></div></div>
+</div>
+<script type="module">
+import { AutoTokenizer, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
+const EXAMPLES = [
+  "«Մենք հիմա ունենք 4 ամսական մկներ, որոնք նախկինում շաքարային դիաբետ ունեին», - ավելացրեց նա։",
+  "Հայաստանի մայրաքաղաքը Երևանն է, որը աշխարհի ամենահին քաղաքներից մեկն է։",
+  "Երեկ երեկոյան մենք գնացինք թատրոն և դիտեցինք նոր ներկայացումը։",
+  "Artificial intelligence is changing how we work and learn.",
+];
+const FIRST_NEW = 262145;   // ids from here on are the new Armenian tokens
+const $ = (id) => document.getElementById(id);
+
+env.allowRemoteModels = false;
+env.allowLocalModels = true;
+env.localModelPath = new URL("./tokenizers/", location.href).href;
+
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function render(tok, text, markNew) {
+  const ids = tok.encode(text, { add_special_tokens: false });
+  const pieces = tok.convert_ids_to_tokens ? tok.convert_ids_to_tokens(ids) : tok.model.convert_ids_to_tokens(ids);
+  const html = ids.map((id, i) => {
+    const p = pieces[i];
+    const shown = p === "▁" ? "␣" : p.replaceAll("▁", "");
+    return `<span class="chip${markNew && id >= FIRST_NEW ? " new" : ""}">${esc(shown) || "␣"}</span>`;
+  }).join("");
+  return [ids.length, html];
+}
+
+try {
+  const [base, ours] = await Promise.all([AutoTokenizer.from_pretrained("gemma"), AutoTokenizer.from_pretrained("gemma_plus_8k")]);
+  const update = () => {
+    const text = $("text").value;
+    if (!text.trim()) return;
+    const words = Math.max(1, text.trim().split(/\s+/).length);
+    const [nb, hb] = render(base, text, false);
+    const [no, ho] = render(ours, text, true);
+    $("nb").textContent = nb; $("no").textContent = no;
+    $("lb").textContent = `Gemma tokens · ${(nb / words).toFixed(2)} per word`;
+    $("lo").innerHTML = `Gemma + 8k tokens · ${(no / words).toFixed(2)} per word · <b>${Math.round(100 * (nb - no) / nb)}% fewer</b>`;
+    $("cb").innerHTML = hb; $("co").innerHTML = ho;
+  };
+  EXAMPLES.forEach((e) => {
+    const b = document.createElement("button");
+    b.textContent = e.length > 40 ? e.slice(0, 40) + "…" : e;
+    b.onclick = () => { $("text").value = e; update(); };
+    $("examples").appendChild(b);
+  });
+  $("text").addEventListener("input", update);
+  $("status").textContent = "";
+  update();
+} catch (err) {
+  $("status").textContent = "Could not load the tokenizers: " + err;
+}
+</script>
+</body>
+</html>

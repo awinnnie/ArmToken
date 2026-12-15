@@ -227,3 +227,6 @@ cache/
 *.safetensors
 *.bin
 .env
+
+# Space copies of the tokenizers (published on Hugging Face, 33 MB each)
+demo/space/tokenizers/

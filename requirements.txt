@@ -1,16 +1,26 @@
-torch
-transformers
-tokenizers
-sentencepiece
-datasets
-peft
-trl
-accelerate
-lm_eval[hf]
-sacrebleu
-pyyaml
-python-dotenv
-pandas
-matplotlib
-tabulate
-fasttext-wheel
+# Pinned versions of the project environment (Python 3.10.5), used for the CPU steps:
+# data download, fertility, tokenizer training, grafting, initialization, bootstrap CIs.
+# The GPU notebooks (notebooks/) install and pin their own versions in their first cell
+# (e.g. transformers==5.16.0, datasets==5.0.0, peft==0.21.3, lm_eval==0.4.13 on Colab).
+torch==2.14.1
+transformers==5.20.2
+tokenizers==0.23.3
+sentencepiece==0.2.3
+datasets==5.2.0
+huggingface_hub==2.7.0
+safetensors==0.8.0
+peft==0.21.3
+trl==1.14.2
+accelerate==1.15.0
+lm_eval[hf]==0.4.13
+sacrebleu==2.6.0
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+tabulate==0.10.0
+PyYAML==6.0.4
+python-dotenv==1.2.4
+fasttext-wheel==0.9.2
+# Demo (demo/app.py)
+gradio==6.33.1
