@@ -7,8 +7,8 @@ Tabs:
   2. Generate         - base Gemma-3-270M and our adapted model continue the same prompt; time, tokens, tokens/s
   3. Score            - bits per byte of a text under both models (lower = better; comparable across tokenizers)
 
-The adapted model is downloaded once from the private Hugging Face repo ArmToken/armtoken-8k-checkpoints, so log in
-first (`hf auth login`, a read token is enough). Models load on first use (~1 GB each).
+The adapted model is downloaded once from the Hugging Face repo ArmToken/armtoken-8k-checkpoints. Gemma is gated, so
+log in first (`hf auth login`, a read token is enough). Models load on first use (~1 GB each).
 """
 import html
 import math

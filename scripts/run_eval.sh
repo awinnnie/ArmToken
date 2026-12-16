@@ -6,6 +6,7 @@
 #   bash scripts/run_eval.sh google/gemma-3-270m base --english
 #   LIMIT=3 bash scripts/run_eval.sh google/gemma-3-270m smoke      # quick test
 #   BATCH=4 bash scripts/run_eval.sh ...                            # on a T4 (16 GB)
+#   GEN_KWARGS=eos_token_id=1 bash scripts/run_eval.sh ...          # adapted models: stop translations at <eos>
 #
 # max_length=2048 + a fixed batch size: with batch_size auto, lm-eval probes memory at
 # Gemma's full 32k context (fp32 x 262k vocab = tens of GB per sequence). Longest inputs
@@ -32,6 +33,7 @@ lm_eval --model hf \
   --output_path "results/lm_eval/$NAME" \
   --log_samples \
   --seed 1234 \
+  ${GEN_KWARGS:+--gen_kwargs $GEN_KWARGS} \
   ${LIMIT:+--limit $LIMIT}
 end=$(date +%s)
 
