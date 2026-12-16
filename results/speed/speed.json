@@ -1,0 +1,209 @@
+{
+  "step": "10_speed",
+  "models": {
+    "base": "/root/.cache/huggingface/hub/models--google--gemma-3-270m/snapshots/9b0cfec892e2bc2afd938c98eabe4e4a7b1e0ca1",
+    "8k-mean-lora": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-mean-lora",
+    "8k-subword-average-lora": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-subword-average-lora",
+    "8k-focus-lora": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-focus-lora",
+    "8k-tokalign-lora": "/root/.cache/huggingface/hub/models--ArmToken--armtoken-8k-checkpoints/snapshots/1ef3aae07e54d7b10fd3e0664a17d7d13540aaac/8k-tokalign-lora"
+  },
+  "sentences": 50,
+  "rounds": 3,
+  "free_tokens": 64,
+  "batch": 1,
+  "dtype": "float32",
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.16.0",
+  "minutes": 31.8,
+  "date": "2026-12-16 19:38:54",
+  "peak_mib": {
+    "base": 1041.55712890625,
+    "8k-mean-lora": 1057.865234375,
+    "8k-subword-average-lora": 1057.865234375,
+    "8k-focus-lora": 1057.865234375,
+    "8k-tokalign-lora": 1057.865234375
+  },
+  "summary": [
+    {
+      "test": "same_text",
+      "model": "base",
+      "words_per_s": 9.379096164073275,
+      "words_per_s_ci": [
+        8.934786888514646,
+        9.836482712901237
+      ],
+      "words_per_s_std_over_rounds": 0.14817937721084995,
+      "tokens_per_s": 37.90788957784243,
+      "tokens_per_word": 4.0417422867513615,
+      "ms_per_sentence": 1174.953301173329,
+      "speedup": 1.0,
+      "speedup_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "test": "same_text",
+      "model": "8k-mean-lora",
+      "words_per_s": 19.755809657833183,
+      "words_per_s_ci": [
+        18.342662490050262,
+        21.140351072978117
+      ],
+      "words_per_s_std_over_rounds": 0.3492272257796018,
+      "tokens_per_s": 38.00573182813643,
+      "tokens_per_word": 1.9237749546279492,
+      "ms_per_sentence": 557.810598039983,
+      "speedup": 2.1063660412725076,
+      "speedup_ci": [
+        1.9908309963567803,
+        2.2209787815305355
+      ]
+    },
+    {
+      "test": "same_text",
+      "model": "8k-subword-average-lora",
+      "words_per_s": 19.816437642458663,
+      "words_per_s_ci": [
+        18.528902640048702,
+        21.088293858532353
+      ],
+      "words_per_s_std_over_rounds": 0.27380767509660553,
+      "tokens_per_s": 38.1223664265085,
+      "tokens_per_word": 1.9237749546279492,
+      "ms_per_sentence": 556.1039879533428,
+      "speedup": 2.1128302019512,
+      "speedup_ci": [
+        2.005678074142473,
+        2.2230776437150266
+      ]
+    },
+    {
+      "test": "same_text",
+      "model": "8k-focus-lora",
+      "words_per_s": 19.386942182952424,
+      "words_per_s_ci": [
+        18.014006149743235,
+        20.655667054895854
+      ],
+      "words_per_s_std_over_rounds": 0.48043835005228885,
+      "tokens_per_s": 37.29611381838397,
+      "tokens_per_word": 1.9237749546279492,
+      "ms_per_sentence": 568.4238337333181,
+      "speedup": 2.067037360936154,
+      "speedup_ci": [
+        1.9562802741133378,
+        2.1824275654195553
+      ]
+    },
+    {
+      "test": "same_text",
+      "model": "8k-tokalign-lora",
+      "words_per_s": 19.40007305806025,
+      "words_per_s_ci": [
+        17.996050932930746,
+        20.706542295813822
+      ],
+      "words_per_s_std_over_rounds": 0.3314544300477551,
+      "tokens_per_s": 37.32137466704876,
+      "tokens_per_word": 1.9237749546279492,
+      "ms_per_sentence": 568.039097946668,
+      "speedup": 2.068437375913943,
+      "speedup_ci": [
+        1.962052156045066,
+        2.1761200335742594
+      ]
+    },
+    {
+      "test": "free",
+      "model": "base",
+      "words_per_s": 8.824430590008816,
+      "words_per_s_ci": [
+        8.006112577178126,
+        9.665362479331382
+      ],
+      "words_per_s_std_over_rounds": 0.144669880784584,
+      "tokens_per_s": 38.15969984868677,
+      "tokens_per_word": 4.324324324324325,
+      "ms_per_sentence": 1677.1620388466574,
+      "speedup": 1.0,
+      "speedup_ci": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "test": "free",
+      "model": "8k-mean-lora",
+      "words_per_s": 20.24257400431989,
+      "words_per_s_ci": [
+        18.460284778508797,
+        21.998270901826263
+      ],
+      "words_per_s_std_over_rounds": 0.2953266559213272,
+      "tokens_per_s": 38.35182759847463,
+      "tokens_per_word": 1.8946121965660154,
+      "ms_per_sentence": 1668.7601089066607,
+      "speedup": 2.2939241005803717,
+      "speedup_ci": [
+        2.055238969102794,
+        2.5510206381709124
+      ]
+    },
+    {
+      "test": "free",
+      "model": "8k-subword-average-lora",
+      "words_per_s": 19.419895202069508,
+      "words_per_s_ci": [
+        17.532511547601512,
+        21.383738877557
+      ],
+      "words_per_s_std_over_rounds": 0.35441706037543225,
+      "tokens_per_s": 38.265803353831544,
+      "tokens_per_word": 1.9704433497536946,
+      "ms_per_sentence": 1672.5116001933275,
+      "speedup": 2.2006966913034676,
+      "speedup_ci": [
+        1.9657482157745543,
+        2.4666435148297094
+      ]
+    },
+    {
+      "test": "free",
+      "model": "8k-focus-lora",
+      "words_per_s": 18.5828335670574,
+      "words_per_s_ci": [
+        17.033457080717348,
+        20.167999856525075
+      ],
+      "words_per_s_std_over_rounds": 0.4675947014447066,
+      "tokens_per_s": 37.731641760522635,
+      "tokens_per_word": 2.030456852791878,
+      "ms_per_sentence": 1696.189113800001,
+      "speedup": 2.1058393941131146,
+      "speedup_ci": [
+        1.8701977414536743,
+        2.364157973097128
+      ]
+    },
+    {
+      "test": "free",
+      "model": "8k-tokalign-lora",
+      "words_per_s": 18.604760855782093,
+      "words_per_s_ci": [
+        16.930934684034515,
+        20.25564810344672
+      ],
+      "words_per_s_std_over_rounds": 0.3121690083150174,
+      "tokens_per_s": 37.58537546622645,
+      "tokens_per_word": 2.0202020202020203,
+      "ms_per_sentence": 1702.7899603533099,
+      "speedup": 2.1083242330498635,
+      "speedup_ci": [
+        1.8950406468692147,
+        2.3508588902385577
+      ]
+    }
+  ]
+}
