@@ -1,0 +1,117 @@
+{
+  "ngram_words": 8,
+  "corpus": "data/fineweb2_hye/train.txt",
+  "corpus_sha256": "6bdc857d2d399e5f5d4b2f360ea255d9a56ee75ef96e99ef15359b446df76123",
+  "corpus_bytes": 1048578841,
+  "evaluation_logs": {
+    "flores_bpb_hye": "results/lm_eval/base/google__gemma-3-270m/samples_flores_bpb_hye_2026-12-14T03-45-31.871604.jsonl",
+    "belebele_hye_Armn": "results/lm_eval/base/google__gemma-3-270m/samples_belebele_hye_Armn_2026-12-14T03-45-31.871604.jsonl",
+    "western_bpb_hyw": "results/lm_eval/base/google__gemma-3-270m/samples_western_bpb_hyw_2026-12-15T18-32-22.325410.jsonl"
+  },
+  "recovery_checks": {
+    "8k stage 1 + 2": {
+      "verified": true,
+      "targets": 20000000,
+      "actual_stage_hashes": [
+        "3d2c9f854fab7cf462acb0238287b6eff6e7890aed57ab931e3acc44e50ab8d8",
+        "90fae37e3435d5ea7cc3a542fdbac52073ffa38fe5f69329dd5235ba591dc7ad"
+      ],
+      "recorded_stage_hashes": [
+        "3d2c9f854fab7cf462acb0238287b6eff6e7890aed57ab931e3acc44e50ab8d8",
+        "90fae37e3435d5ea7cc3a542fdbac52073ffa38fe5f69329dd5235ba591dc7ad"
+      ]
+    },
+    "16k stage 1 + 2": {
+      "verified": true,
+      "targets": 20000000,
+      "actual_stage_hashes": [
+        "5735716fa2b344af48586d58a6b94d4caafed5c57724106f7a02da4b639cbf0a",
+        "e9739f91bd072cc0b10d05de640050a43c1be5cdaf5ea56b3ed003dd97c5a590"
+      ],
+      "recorded_stage_hashes": [
+        "5735716fa2b344af48586d58a6b94d4caafed5c57724106f7a02da4b639cbf0a",
+        "e9739f91bd072cc0b10d05de640050a43c1be5cdaf5ea56b3ed003dd97c5a590"
+      ]
+    }
+  },
+  "results": {
+    "full_corpus": {
+      "flores_bpb_hye": {
+        "unique_total": 12476,
+        "unique_overlap": 1,
+        "unique_overlap_pct": 0.008015389547932029,
+        "occurrences_total": 12486,
+        "occurrences_overlap": 1,
+        "occurrences_overlap_pct": 0.008008970046452027
+      },
+      "belebele_hye_Armn": {
+        "unique_total": 35189,
+        "unique_overlap": 1,
+        "unique_overlap_pct": 0.0028417971525192534,
+        "occurrences_total": 61771,
+        "occurrences_overlap": 2,
+        "occurrences_overlap_pct": 0.0032377652943938093
+      },
+      "western_bpb_hyw": {
+        "unique_total": 6788,
+        "unique_overlap": 19,
+        "unique_overlap_pct": 0.2799057159693577,
+        "occurrences_total": 6788,
+        "occurrences_overlap": 19,
+        "occurrences_overlap_pct": 0.2799057159693577
+      }
+    },
+    "8k stage 1 + 2": {
+      "flores_bpb_hye": {
+        "unique_total": 12476,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 12486,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      },
+      "belebele_hye_Armn": {
+        "unique_total": 35189,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 61771,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      },
+      "western_bpb_hyw": {
+        "unique_total": 6788,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 6788,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      }
+    },
+    "16k stage 1 + 2": {
+      "flores_bpb_hye": {
+        "unique_total": 12476,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 12486,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      },
+      "belebele_hye_Armn": {
+        "unique_total": 35189,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 61771,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      },
+      "western_bpb_hyw": {
+        "unique_total": 6788,
+        "unique_overlap": 0,
+        "unique_overlap_pct": 0.0,
+        "occurrences_total": 6788,
+        "occurrences_overlap": 0,
+        "occurrences_overlap_pct": 0.0
+      }
+    }
+  }
+}
