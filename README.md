@@ -101,6 +101,11 @@ python scripts/bootstrap_ci.py results/lm_eval/base results/lm_eval/8k-mean-lora
 python scripts/error_analysis.py
 ```
 
+Loss curves of the two training stages, from the saved training logs:
+```bash
+python scripts/plot_losses.py
+```
+
 **10. Speed benchmark:** [speed_benchmark.ipynb](notebooks/evaluation/speed_benchmark.ipynb) on a Colab T4.
 
 ## Folders
