@@ -3,11 +3,6 @@
 Reads results/stage{1,2}/8k-<method>.json (written by the training notebooks) and writes
 results/losses/stage1_loss.png and results/losses/stage2_loss.png.
 
-Lines   = training loss: the loss of a single batch (512 tokens), logged every 100 steps,
-          smoothed with a centred moving average. All methods saw the same batches in the same order.
-Circles = held-out loss (32,768 tokens of the FineWeb-2 test split). It was only measured
-          before and after each run, so there is no held-out curve in between.
-
 Usage:
   python scripts/plot_losses.py [--window 11]
 """

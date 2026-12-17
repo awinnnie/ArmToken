@@ -41,7 +41,6 @@ def evaluation_ngrams():
 
 
 def token_sha256(ids):
-    # Training reports hashed little-endian int64 token IDs.
     if sys.byteorder != "little":
         ids.byteswap()
     return hashlib.sha256(ids.tobytes()).hexdigest()
